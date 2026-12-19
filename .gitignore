@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Runtime databases, logs, and generated launchers
+*/data/*.db
+*/data/*.db-wal
+*/data/*.db-shm
+*/data/*.db-journal
+*/logs/*
+!*/logs/.gitkeep
+!*/data/.gitkeep
+linux/netwatcher.desktop
+windows/NetWatcher.lnk
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
