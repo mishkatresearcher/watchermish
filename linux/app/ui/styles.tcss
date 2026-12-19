@@ -1,0 +1,319 @@
+/* NetWatcher — Cyberpunk / Phosphor Terminal Stylesheet
+ * Palette:
+ *   Void black background : #050805
+ *   Dark panel surface    : #0a110a
+ *   Sharp phosphor border : #14331a
+ *   Matrix green (IN/DL)  : #00ff41
+ *   Electric cyan (OUT/UL): #00f0ff
+ *   Amber (LAN/warn)      : #ffb800
+ *   Crimson (spike/alert) : #ff2a6d
+ *   Muted phosphor gray   : #5a7a5f
+ */
+
+Screen {
+    background: #050805;
+    color: #c8f7d0;
+    layout: vertical;
+}
+
+/* --------------------------------------------------------------------------
+ * Top Telemetry HUD Bar
+ * -------------------------------------------------------------------------- */
+#hud-bar {
+    height: auto;
+    min-height: 4;
+    max-height: 5;
+    background: #0a110a;
+    border: solid #14331a;
+    padding: 0 1;
+    layout: vertical;
+}
+
+#hud-bar.spike-active {
+    border: heavy #ff2a6d;
+    background: #14080d;
+}
+
+#hud-row-1,
+#hud-row-2 {
+    height: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+ * Dual Throughput Sparklines
+ * -------------------------------------------------------------------------- */
+#spark-strip {
+    height: 5;
+    layout: horizontal;
+    margin: 0;
+    background: #050805;
+}
+
+.spark-box {
+    width: 1fr;
+    height: 5;
+    background: #0a110a;
+    border: solid #14331a;
+    padding: 0 1;
+    layout: vertical;
+}
+
+#spark-down-box {
+    margin-right: 1;
+}
+
+.spark-header {
+    height: 1;
+    width: 100%;
+    color: #5a7a5f;
+}
+
+#spark-down {
+    height: 2;
+    width: 100%;
+    background: #0a110a;
+}
+
+#spark-down > .sparkline--min-color {
+    color: #0b4f1d;
+}
+
+#spark-down > .sparkline--max-color {
+    color: #00ff41;
+}
+
+#spark-up {
+    height: 2;
+    width: 100%;
+    background: #0a110a;
+}
+
+#spark-up > .sparkline--min-color {
+    color: #084b54;
+}
+
+#spark-up > .sparkline--max-color {
+    color: #00f0ff;
+}
+
+/* --------------------------------------------------------------------------
+ * Live Filter Bar (inline above main split)
+ * -------------------------------------------------------------------------- */
+#filter-bar {
+    height: 3;
+    background: #0a110a;
+    border: solid #14331a;
+    layout: horizontal;
+    align-vertical: middle;
+    padding: 0 1;
+}
+
+#filter-bar.filter-active {
+    border: solid #00ff41;
+}
+
+#filter-prompt {
+    width: auto;
+    height: 1;
+    color: #00ff41;
+    text-style: bold;
+    padding-right: 1;
+}
+
+#filter-input {
+    width: 1fr;
+    height: 1;
+    border: none;
+    background: #050805;
+    color: #00ff41;
+    padding: 0 1;
+}
+
+#filter-input:focus {
+    border: none;
+    background: #071209;
+}
+
+#filter-hint {
+    width: auto;
+    height: 1;
+    color: #5a7a5f;
+    padding-left: 1;
+}
+
+/* --------------------------------------------------------------------------
+ * Main Split Workspace
+ * -------------------------------------------------------------------------- */
+#workspace {
+    height: 1fr;
+    layout: horizontal;
+    background: #050805;
+}
+
+.pane {
+    height: 1fr;
+    background: #0a110a;
+    border: solid #14331a;
+    layout: vertical;
+}
+
+.pane:focus-within {
+    border: solid #00ff41;
+}
+
+#feed-pane {
+    width: 56%;
+    margin-right: 1;
+}
+
+#talkers-pane {
+    width: 44%;
+}
+
+.pane-header {
+    height: 1;
+    width: 100%;
+    background: #0d190e;
+    color: #00ff41;
+    padding: 0 1;
+    text-style: bold;
+}
+
+#feed-log {
+    height: 1fr;
+    width: 100%;
+    background: #050805;
+    color: #c8f7d0;
+    padding: 0 1;
+    scrollbar-background: #0a110a;
+    scrollbar-color: #14331a;
+    scrollbar-color-hover: #00ff41;
+    scrollbar-color-active: #00f0ff;
+}
+
+#talkers-table {
+    height: 1fr;
+    width: 100%;
+    background: #050805;
+    color: #c8f7d0;
+    scrollbar-background: #0a110a;
+    scrollbar-color: #14331a;
+    scrollbar-color-hover: #00ff41;
+    scrollbar-color-active: #00f0ff;
+}
+
+#talkers-table > .datatable--header {
+    background: #0d190e;
+    color: #00f0ff;
+    text-style: bold;
+}
+
+#talkers-table > .datatable--cursor {
+    background: #14331a;
+    color: #00ff41;
+    text-style: bold;
+}
+
+#talkers-table > .datatable--hover {
+    background: #0e2212;
+}
+
+#talkers-table > .datatable--even-row {
+    background: #050805;
+}
+
+#talkers-table > .datatable--odd-row {
+    background: #080e08;
+}
+
+/* --------------------------------------------------------------------------
+ * Footer / Keybindings Bar
+ * -------------------------------------------------------------------------- */
+Footer {
+    background: #0a110a;
+    color: #5a7a5f;
+    border-top: solid #14331a;
+    height: 2;
+}
+
+FooterKey > .footer-key--key {
+    background: #14331a;
+    color: #00ff41;
+    text-style: bold;
+}
+
+FooterKey > .footer-key--description {
+    background: #0a110a;
+    color: #a8d8b0;
+}
+
+/* --------------------------------------------------------------------------
+ * Toast Notifications
+ * -------------------------------------------------------------------------- */
+Toast {
+    background: #0a110a;
+    border: solid #00ff41;
+    color: #c8f7d0;
+}
+
+Toast.-warning {
+    border: solid #ffb800;
+}
+
+Toast.-error {
+    border: solid #ff2a6d;
+}
+
+/* --------------------------------------------------------------------------
+ * Detail Inspector Modal
+ * -------------------------------------------------------------------------- */
+InspectorModal {
+    align: center middle;
+    background: rgba(5, 8, 5, 0.80);
+}
+
+#inspector-dialog {
+    width: 86%;
+    max-width: 112;
+    height: 82%;
+    max-height: 40;
+    background: #0a110a;
+    border: heavy #00ff41;
+    layout: vertical;
+    padding: 0;
+}
+
+#inspector-title {
+    height: 1;
+    width: 100%;
+    background: #14331a;
+    color: #00ff41;
+    text-style: bold;
+    padding: 0 1;
+}
+
+#inspector-body {
+    height: 1fr;
+    width: 100%;
+    background: #050805;
+    padding: 1 2;
+    scrollbar-background: #0a110a;
+    scrollbar-color: #14331a;
+    scrollbar-color-hover: #00ff41;
+}
+
+#inspector-content {
+    width: 100%;
+    height: auto;
+    color: #c8f7d0;
+}
+
+#inspector-footer {
+    height: 1;
+    width: 100%;
+    background: #0d190e;
+    color: #5a7a5f;
+    padding: 0 1;
+}
